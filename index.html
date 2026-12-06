@@ -605,9 +605,6 @@ function itemHtml(it){
 function renderDayPanel(){
  const day = DAYS[currentDay];
  const panel = document.getElementById("dayPanel");
- const checkable = day.items.filter(it => !it["info-1"] && !it["info-2"]);
- const doneCount = checkable.filter(it => checkedMap[it.id]).length;
- const pct = checkable.length ? Math.round((doneCount/checkable.length)*100) : 0;
 
  panel.innerHTML =
  '<div class="note-page">'+
@@ -616,10 +613,6 @@ function renderDayPanel(){
  '<div class="note-title">'+day.title+'</div>'+
  '<div class="note-theme">'+day.theme+'</div>'+
  weatherHtml(day)+
- '<div class="progress-wrap">'+
- '<div class="progress-track"><div class="progress-fill" style="width:'+pct+'%"></div></div>'+
- '<div class="progress-label">已完成 '+doneCount+' / '+checkable.length+'</div>'+
- '</div>'+
  '</div>'+
  '<div class="items">'+ day.items.map(itemHtml).join("") +'</div>'+
  '</div>';
