@@ -203,6 +203,17 @@
  }
  .copy-btn:active { transform: scale(0.93); }
 
+ /* ---------- Packing list（冬季行李清單） ---------- */
+ .packing-section{margin-top:28px;}
+ .section-header{padding:0 4px 8px 4px;}
+ .section-title{font-size:22px; font-weight:800; letter-spacing:-0.01em; margin:0;}
+ .section-sub{font-size:13px; color:var(--text2); margin-top:3px;}
+ .packing-list .item{align-items:center;}
+ .packing-list .checkbox{margin-top:0;}
+ .packing-list .item-title{font-weight:500;}
+ .packing-note{font-size:12.5px; color:var(--text2); margin-top:2px;}
+ .item.done .packing-note{color:var(--text3);}
+
  /* ---------- More Coupon ---------- */
  .coupon-container {
  padding: 0; margin: 24px 0 8px 0;
@@ -273,6 +284,15 @@
  <nav class="day-switcher" id="daySwitcher"></nav>
 
  <main id="dayPanel"></main>
+
+ <!-- 冬季行李清單（固定區塊，不隨天數切換） -->
+ <section class="packing-section">
+ <div class="section-header">
+ <h2 class="section-title">冬季行李清單</h2>
+ <div class="section-sub">北海道很冷，出發前記得逐項確認 ❄️</div>
+ </div>
+ <div class="note-page" id="packingPanel"></div>
+ </section>
  
  <div class="coupon-container">
  <a href="https://drive.google.com/drive/folders/1KfclLMhT1DIezSKgG3-Z1nPwOqJA2W-p" target="_blank" rel="noopener" class="coupon-shortcut-btn">
@@ -336,7 +356,7 @@ const DAYS = [
  {id:"d7-00", icon:"📋", title:"白天行程規劃中~", lines:["💬 敬請期待"], "info-1":true},
  {id:"d7-01", icon:"🥣", title:"午餐時間：拉麵 or 湯咖哩",lines:["依排隊人潮隨時改變計畫!"], chips:[{t:"warning",text:"無法事前預約"}]},
  {id:"d7-02", icon:"🥣", title:"晚餐時間：螃蟹大餐🦀", chips:[{t:"reservation",text:"姑姑已協助預約"}]},
- {id:"d7-03", icon:"☃️", title:"吃飽散步・逛聖誕市集", lines:["從大通公園散步到北海道廳舊本廳舍"]},  
+ {id:"d7-03", icon:"☃️", title:"吃飽散步・逛聖誕市集", lines:["從大通公園散步到北海道廳舊本廳舍"]}, 
  ]
  },
  {
@@ -349,19 +369,34 @@ const DAYS = [
  }
 ];
 
+/* 冬季行李清單：要新增項目就照格式往下加一行，id 不要重複 */
+const PACKING = [
+ {id:"p-01", title:"防水羽絨外套"},
+ {id:"p-02", title:"手套", note:"最好是毛的、防水的都帶上"},
+ {id:"p-03", title:"口罩"},
+ {id:"p-04", title:"圍巾"},
+ {id:"p-05", title:"禦寒帽子"},
+];
+
 const CHIP_ICON = {hours:"🕐", reservation:"🈯", payment:"💳", warning:"⚠️", tip:"✨", note:"📝"};
 
 /* ================= STATE ================= */
 let checkedMap = {};
+let packingMap = {};
 let currentDay = 0;
 
 /* ================= STORAGE HELPERS ================= */
 function loadChecked(){
  const data = localStorage.getItem("kyushu-checked");
  checkedMap = data ? JSON.parse(data) : {};
+ const pdata = localStorage.getItem("packing-checked");
+ packingMap = pdata ? JSON.parse(pdata) : {};
 }
 function saveChecked(){
  localStorage.setItem("kyushu-checked", JSON.stringify(checkedMap));
+}
+function savePacking(){
+ localStorage.setItem("packing-checked", JSON.stringify(packingMap));
 }
 
 /* ================= NOTIFICATION BANNER ================= */
@@ -481,6 +516,42 @@ function toggleItem(event, id){
  saveChecked();
 }
 
+/* ================= PACKING LIST ================= */
+function renderPacking(){
+ const panel = document.getElementById("packingPanel");
+ const doneCount = PACKING.filter(p => packingMap[p.id]).length;
+ const pct = PACKING.length ? Math.round((doneCount/PACKING.length)*100) : 0;
+
+ const rows = PACKING.map(p => {
+ const done = !!packingMap[p.id];
+ return '<div class="item'+(done?" done":"")+'" data-pack="'+p.id+'">'+
+ '<div class="checkbox'+(done?" checked":"")+'"></div>'+
+ '<div class="item-body">'+
+ '<div class="item-title">'+p.title+'</div>'+
+ (p.note ? '<div class="packing-note">'+p.note+'</div>' : '')+
+ '</div>'+
+ '</div>';
+ }).join("");
+
+ panel.innerHTML =
+ '<div class="note-head">'+
+ '<div class="progress-wrap" style="margin-top:0;">'+
+ '<div class="progress-track"><div class="progress-fill" style="width:'+pct+'%"></div></div>'+
+ '<div class="progress-label">已準備 '+doneCount+' / '+PACKING.length+'</div>'+
+ '</div>'+
+ '</div>'+
+ '<div class="items packing-list">'+rows+'</div>';
+
+ panel.querySelectorAll("[data-pack]").forEach(row => {
+ row.addEventListener("click", (e) => {
+ const id = e.currentTarget.getAttribute("data-pack");
+ packingMap[id] = !packingMap[id];
+ savePacking();
+ renderPacking();
+ });
+ });
+}
+
 
 /* ================= UTILS ================= */
 function copyToClipboard(event, text) {
@@ -526,6 +597,7 @@ window.addEventListener("DOMContentLoaded", () => {
  renderNotif();
  renderDaySwitcher();
  renderDayPanel();
+ renderPacking();
 });
 </script>
 </body>
