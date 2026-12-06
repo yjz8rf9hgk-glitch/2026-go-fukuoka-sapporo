@@ -292,15 +292,14 @@
  <div class="coupon-hint">💡 點擊開啟新分頁 👈</div>
  </div>
 
- <!-- 冬季行李清單（固定區塊，不隨天數切換） -->
+ <!-- 冬季行李清單 -->
  <section class="packing-section">
  <div class="section-header">
- <h2 class="section-title">冬季行李清單</h2>
- <div class="section-sub">北海道很冷，出發前記得逐項確認 ❄️</div>
+ <h2 class="section-title">日本冬季必備清單</h2>
+ <div class="section-sub">出發前記得逐項確認，可以從台灣帶過去或當地採買❄️</div>
  </div>
  <div class="note-page" id="packingPanel"></div>
  </section>
- 
  
  <footer class="app-footer">Made with 🧡 for our trip · 2026/12/14–12/21</footer>
 </div>
@@ -369,13 +368,15 @@ const DAYS = [
  }
 ];
 
-/* 冬季行李清單：要新增項目就照格式往下加一行，id 不要重複 */
+/* 冬季行李清單 */
 const PACKING = [
- {id:"p-01", title:"防水羽絨外套"},
+ {id:"p-01", title:"防水羽絨外套", note:"防風防水或能禦寒的都可帶上"},
  {id:"p-02", title:"手套", note:"最好是毛的、防水的都帶上"},
  {id:"p-03", title:"口罩"},
  {id:"p-04", title:"圍巾"},
  {id:"p-05", title:"禦寒帽子"},
+ {id:"p-06", title:"護唇膏或凡士林"},
+ {id:"p-07", title:"護手霜、身體乳液"},
 ];
 
 const CHIP_ICON = {hours:"🕐", reservation:"🈯", payment:"💳", warning:"⚠️", tip:"✨", note:"📝"};
@@ -413,10 +414,10 @@ function renderNotif(){
  } else if(now >= start && now <= end){
  const dayIdx = Math.min(DAYS.length - 1, Math.max(0, Math.floor((now - start) / (1000*60*60*24))));
  title = "旅行進行中・第 " + (dayIdx+1) + " 天";
- sub = "好好享受在日本的每一刻✨";
+ sub = "好好享受在日本與家人的每一刻✨";
  } else {
  title = "日本旅行已經結束了";
- sub = "這一趟玩得真開心💛";
+ sub = "這一趟玩得真開心，又留下一家人的美好回憶💛";
  }
  el.innerHTML =
  '<div class="notif-icon">'+icon+'</div>'+
