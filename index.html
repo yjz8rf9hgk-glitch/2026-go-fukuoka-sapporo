@@ -40,11 +40,23 @@
  --r-lg:22px;
  --r-md:14px;
  --r-sm:9px;
+ --topbar-h:75px;
  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang TC","Helvetica Neue",Arial,sans-serif;
  }
+
+ /* ---------- 字體大小跟隨 iPhone 系統設定 ----------
+    基準 1rem = iPhone 預設內文大小 17px；
+    在 iPhone 調大「文字大小」時，1rem 會跟著變大，全頁文字一起放大。
+    只在 iPhone / iPad 啟用，電腦維持 17px。 */
+ html{font-size:17px;}
+ @supports (font: -apple-system-body) and (-webkit-touch-callout: none){
+ html{font: -apple-system-body;}
+ }
+
  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
  html,body{
  margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font); overflow-x: hidden; 
+ -webkit-text-size-adjust:100%; text-size-adjust:100%;
  }
  body{
  padding-bottom: calc(24px + env(safe-area-inset-bottom));
@@ -60,12 +72,12 @@
  border-bottom:1px solid var(--border);
  }
  .topbar h1{
- margin:0; font-size:34px; font-weight:800; letter-spacing:-0.02em;
+ margin:0; font-size:min(2rem, 42px); font-weight:800; letter-spacing:-0.02em; line-height:1.15;
  background:linear-gradient(135deg,#1c1c1e 0%,#3a3a3c 60%,#636366 100%);
  -webkit-background-clip:text; background-clip:text; color:transparent;
  }
  .topbar .subtitle{
- margin:4px 0 0 0; font-size:13px; color:var(--text2); font-weight:500;
+ margin:4px 0 0 0; font-size:0.765rem; color:var(--text2); font-weight:500;
  }
 
  /* ---------- Notification banner ---------- */
@@ -82,35 +94,35 @@
  }
  @keyframes notifDrop{ from{opacity:0; transform:translateY(-10px) scale(0.97);} to{opacity:1; transform:translateY(0) scale(1);} }
  .notif-icon{
- width:34px; height:34px; border-radius:9px; flex:0 0 auto;
- display:flex; align-items:center; justify-content:center; font-size:18px;
+ width:2rem; height:2rem; border-radius:9px; flex:0 0 auto;
+ display:flex; align-items:center; justify-content:center; font-size:1.059rem;
  background:linear-gradient(135deg,#ff9500,#ff375f);
  }
  .notif-body{flex:1; min-width:0;}
  .notif-row1{display:flex; justify-content:space-between; align-items:baseline; gap:8px;}
- .notif-app{font-size:12px; font-weight:700; color:var(--text2); text-transform:uppercase; letter-spacing:0.02em;}
- .notif-time{font-size:12px; color:var(--text2);}
- .notif-title{font-size:14.5px; font-weight:700; margin-top:1px;}
- .notif-sub{font-size:13px; color:var(--text2); margin-top:1px;}
+ .notif-app{font-size:0.706rem; font-weight:700; color:var(--text2); text-transform:uppercase; letter-spacing:0.02em;}
+ .notif-time{font-size:0.706rem; color:var(--text2);}
+ .notif-title{font-size:0.853rem; font-weight:700; margin-top:1px;}
+ .notif-sub{font-size:0.765rem; color:var(--text2); margin-top:1px;}
 
  /* ---------- Day switcher ---------- */
  .day-switcher{
  display:flex; gap:8px; overflow-x:auto; padding:14px 16px 8px 16px;
  margin:0 -16px; background:rgba(255,255,255,0.95); border-bottom: 1px solid var(--border);
  position: sticky;
- top: 75px;
+ top: var(--topbar-h);
  z-index: 100;
  white-space: nowrap; -webkit-overflow-scrolling: touch;
  }
  .day-switcher::-webkit-scrollbar{display:none;}
  
  .day-pill{
- flex:0 0 auto; padding:8px 14px; border-radius:100px; font-size:13.5px; font-weight:600;
+ flex:0 0 auto; padding:8px 14px; border-radius:100px; font-size:0.794rem; font-weight:600;
  background:var(--bg2); color:var(--text); border:1px solid transparent;
  white-space:nowrap; cursor:pointer; transition:all .18s ease;
  }
  .day-pill .d1{font-weight:700;}
- .day-pill .d2{font-size:11.5px; color:var(--text2); font-weight:500;}
+ .day-pill .d2{font-size:0.676rem; color:var(--text2); font-weight:500;}
  .day-pill.active{background:var(--text); color:#fff;}
  .day-pill.active .d2{color:rgba(255,255,255,0.7);}
 
@@ -124,13 +136,9 @@
  box-shadow:0 1px 2px rgba(0,0,0,0.03);
  }
  .note-head{padding:18px 18px 12px 18px; border-bottom:1px solid var(--border);}
- .note-eyebrow{font-size:12.5px; color:var(--text2); font-weight:600;}
- .note-title{font-size:20px; font-weight:800; margin-top:2px; letter-spacing:-0.01em;}
- .note-theme{font-size:14.5px; color:var(--text2); margin-top:3px;}
- .progress-wrap{margin-top:12px;}
- .progress-track{height:6px; background:var(--border); border-radius:100px; overflow:hidden;}
- .progress-fill{height:100%; background:linear-gradient(90deg,#34c759,#30d158); border-radius:100px; transition:width .3s ease;}
- .progress-label{font-size:11.5px; color:var(--text2); margin-top:5px; font-weight:600;}
+ .note-eyebrow{font-size:0.735rem; color:var(--text2); font-weight:600;}
+ .note-title{font-size:1.176rem; font-weight:800; margin-top:2px; letter-spacing:-0.01em;}
+ .note-theme{font-size:0.853rem; color:var(--text2); margin-top:3px;}
 
  /* ---------- Weather（天氣） ---------- */
  .weather{
@@ -138,15 +146,15 @@
  margin-top:12px; padding:10px 12px;
  background:var(--bg2); border-radius:var(--r-md);
  }
- .weather-icon{font-size:26px; line-height:1; flex:0 0 auto;}
+ .weather-icon{font-size:1.529rem; line-height:1; flex:0 0 auto;}
  .weather-main{flex:1; min-width:0;}
- .weather-place{font-size:11.5px; color:var(--text2); font-weight:600;}
- .weather-desc{font-size:14px; font-weight:600; margin-top:1px;}
+ .weather-place{font-size:0.676rem; color:var(--text2); font-weight:600;}
+ .weather-desc{font-size:0.824rem; font-weight:600; margin-top:1px;}
  .weather-temp{text-align:right; flex:0 0 auto; font-variant-numeric:tabular-nums;}
- .weather-hi{font-size:17px; font-weight:700;}
- .weather-lo{font-size:13px; color:var(--text2); font-weight:600; margin-left:4px;}
- .weather-rain{font-size:11.5px; color:var(--blue); font-weight:600; margin-top:1px;}
- .weather.loading .weather-desc, .weather.empty .weather-desc{color:var(--text2); font-weight:500; font-size:13px;}
+ .weather-hi{font-size:1rem; font-weight:700;}
+ .weather-lo{font-size:0.765rem; color:var(--text2); font-weight:600; margin-left:4px;}
+ .weather-rain{font-size:0.676rem; color:var(--blue); font-weight:600; margin-top:1px;}
+ .weather.loading .weather-desc, .weather.empty .weather-desc{color:var(--text2); font-weight:500; font-size:0.765rem;}
 
  /* ---------- item rows ---------- */
  .item{
@@ -158,13 +166,13 @@
  .item.info-1{background:var(--yellow-tint);}
  .item.info-2{background:var(--sakura);}
  .checkbox{
- flex:0 0 auto; width:22px; height:22px; border-radius:50%;
+ flex:0 0 auto; width:1.294rem; height:1.294rem; border-radius:50%;
  border:1.6px solid var(--text3); margin-top:2px;
  display:flex; align-items:center; justify-content:center;
  cursor:pointer; transition:all .15s ease; background:#fff;
  }
  .checkbox.checked{background:var(--blue); border-color:var(--blue);}
- .checkbox.checked::after{content:"✓"; color:#fff; font-size:12.5px; font-weight:800;}
+ .checkbox.checked::after{content:"✓"; color:#fff; font-size:0.735rem; font-weight:800;}
  .item.info-1 .checkbox{visibility:hidden;}
  .item.info-2 .checkbox{visibility:hidden;}
  .item-body{flex:1; min-width:0; cursor:pointer;}
@@ -175,17 +183,17 @@
  .item-title-wrapper {
  display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; flex: 1; min-width: 0;
  }
- .item-time{font-size:13px; font-weight:700; color:var(--blue); font-variant-numeric:tabular-nums;}
- .item-title{font-size:15px; font-weight:600; line-height:1.35;}
+ .item-time{font-size:0.765rem; font-weight:700; color:var(--blue); font-variant-numeric:tabular-nums;}
+ .item-title{font-size:0.882rem; font-weight:600; line-height:1.35;}
  .item.done .item-title{color:var(--text2); text-decoration:line-through; text-decoration-color:var(--text3);}
  .item.done .item-time{color:var(--text3);}
  .item-lines{margin-top:4px;}
- .item-lines div{font-size:12.5px; color:var(--text2); line-height:1.6;}
+ .item-lines div{font-size:0.735rem; color:var(--text2); line-height:1.6;}
  .item.done .item-lines div{color:var(--text3);}
  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:7px;}
  .chip{
- font-size:11.5px; font-weight:600; padding:3.5px 9px; border-radius:100px;
- display:inline-flex; align-items:center; gap:3px; white-space:nowrap;
+ font-size:0.676rem; font-weight:600; padding:3.5px 9px; border-radius:100px;
+ display:inline-flex; align-items:center; gap:3px; white-space:normal; max-width:100%;
  }
  .chip.hours{background:var(--gray-tint); color:var(--text2);}
  .chip.reservation{background:var(--purple-tint); color:var(--purple);}
@@ -195,25 +203,25 @@
  .chip.note{background:var(--gray-tint); color:var(--text2);}
  .map-btn{
  margin-top:8px; display:inline-flex; align-items:center; gap:4px;
- font-size:12.5px; font-weight:700; color:var(--blue); background:var(--blue-tint);
+ font-size:0.735rem; font-weight:700; color:var(--blue); background:var(--blue-tint);
  padding:6px 11px; border-radius:100px; text-decoration:none; -webkit-user-select:none; user-select:none;
  }
  .map-btn:active{transform:scale(0.94);}
  .ticket-btn{
  margin-top:8px; margin-left:6px; display: inline-flex; align-items: center; gap:4px;
- font-size: 12.5px; font-weight: 700; color:#369A9C; background:rgba(37,177,179,0.25);
+ font-size:0.735rem; font-weight: 700; color:#369A9C; background:rgba(37,177,179,0.25);
  padding:6px 11px; border-radius:100px; text-decoration:none; -webkit-user-select:none; user-select:none;
  }
  .ticket-btn:active{transform:scale(0.94);}
  .coupon-btn {
  margin-top:8px; margin-left:6px; display: inline-flex; align-items: center; gap:4px;
- font-size: 12.5px; font-weight: 700; color:#ff2d55; background:rgba(255,45,85,0.1);
+ font-size:0.735rem; font-weight: 700; color:#ff2d55; background:rgba(255,45,85,0.1);
  padding: 6px 11px; border-radius:100px; text-decoration:none; -webkit-user-select:none; user-select:none;
  }
  .coupon-btn:active{transform: scale(0.94); }
  .copy-btn {
  background: var(--bg2); border: 1px solid var(--border); color: var(--text2);
- font-size: 10px; padding: 2px 7px; border-radius: 12px; cursor: pointer;
+ font-size:0.588rem; padding: 2px 7px; border-radius: 12px; cursor: pointer;
  display: inline-flex; align-items: center; gap: 2px; transition: all 0.1s ease;
  flex-shrink: 0; margin-left: auto;
  }
@@ -222,12 +230,12 @@
  /* ---------- Packing list（冬季行李清單） ---------- */
  .packing-section{margin-top:28px;}
  .section-header{padding:0 4px 8px 4px;}
- .section-title{font-size:22px; font-weight:800; letter-spacing:-0.01em; margin:0;}
- .section-sub{font-size:13px; color:var(--text2); margin-top:3px;}
+ .section-title{font-size:1.294rem; font-weight:800; letter-spacing:-0.01em; margin:0;}
+ .section-sub{font-size:0.765rem; color:var(--text2); margin-top:3px;}
  .packing-list .item{align-items:center;}
  .packing-list .checkbox{margin-top:0;}
  .packing-list .item-title{font-weight:500;}
- .packing-note{font-size:12.5px; color:var(--text2); margin-top:2px;}
+ .packing-note{font-size:0.735rem; color:var(--text2); margin-top:2px;}
  .item.done .packing-note{color:var(--text3);}
 
  /* ---------- More Coupon ---------- */
@@ -235,52 +243,17 @@
  padding: 0; margin: 24px 0 8px 0;
  }
  .coupon-shortcut-btn {
- display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px; background: linear-gradient(135deg, #ffefe5, #fff5f0); border: 1.5px dashed #ff8a65; border-radius: var(--r-lg); color: #e65100; font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 2px 4px rgba(230, 81, 0, 0.04);transition: all 0.2s ease;
+ display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px; background: linear-gradient(135deg, #ffefe5, #fff5f0); border: 1.5px dashed #ff8a65; border-radius: var(--r-lg); color: #e65100; font-size:0.882rem; font-weight: 700; text-decoration: none; box-shadow: 0 2px 4px rgba(230, 81, 0, 0.04);transition: all 0.2s ease;
  }
  .coupon-shortcut-btn:active {
  transform: scale(0.98); background: linear-gradient(135deg, #fbe9e7, #ffefe5);
  }
  .coupon-hint {
- text-align: center; font-size: 11px; color: var(--text2); margin-top: 6px;
+ text-align: center; font-size:0.647rem; color: var(--text2); margin-top: 6px;
  }
 
- /* ---------- Drugstore ---------- */
- .drugstore-container {
- padding: 0; margin: 24px 0 8px 0;
- }
- .drugstore-shortcut-btn {
- display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px; background: linear-gradient(135deg, #ffefe5, #fff5f0); border: 1.5px dashed #ff8a65; border-radius: var(--r-lg); color: #e65100; font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 2px 4px rgba(230, 81, 0, 0.04);transition: all 0.2s ease;
- }
- .drugstore-shortcut-btn:active {
- transform: scale(0.98); background: linear-gradient(135deg, #fbe9e7, #ffefe5);
- }
- .drugstore-hint {
- text-align: center; font-size: 11px; color: var(--text2); margin-top: 6px;
- }
-
-
- /* Summary */
- .summary-board {
- background: var(--bg2); border-radius: var(--r-md); padding: 14px; margin: 16px 0;
- }
- .summary-row { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 8px; color: var(--text2); }
- .summary-row.total { font-size: 15px; font-weight: 700; color: var(--text); border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 8px; }
- .summary-row span.bold { font-weight: 700; color: var(--text); }
-
- /* History */
- .history-title { font-size: 14.5px; font-weight: 700; margin: 16px 0 8px 0; }
- .ledger-list { max-height: 250px; overflow-y: auto; }
- .ledger-item {
- display: flex; justify-content: space-between; align-items: center;
- padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13.5px;
- }
- .ledger-item:last-child { border-bottom: none; }
- .item-meta { font-size: 11px; color: var(--text2); margin-top: 2px; }
- .delete-btn {
- background: transparent; border: none; color: var(--pink); font-size: 12px; cursor: pointer; padding: 4px;
- }
  .app-footer {
- text-align: center; font-size: 11px; color: var(--text3); margin-top: 30px; padding-bottom: 20px;
+ text-align: center; font-size:0.647rem; color: var(--text3); margin-top: 30px; padding-bottom: 20px;
  }
  .app-footer a{color:var(--text3);}
 
@@ -404,8 +377,8 @@ const PACKING = [
 
 /* 天氣地點座標 */
 const LOCATIONS = {
- fukuoka: {name:"福岡",   lat:33.5902, lon:130.4017},
- sapporo: {name:"札幌",   lat:43.0618, lon:141.3545},
+ fukuoka: {name:"福岡", lat:33.5902, lon:130.4017},
+ sapporo: {name:"札幌", lat:43.0618, lon:141.3545},
  jozankei:{name:"定山溪", lat:42.9681, lon:141.1650},
 };
 
@@ -415,7 +388,7 @@ const CHIP_ICON = {hours:"🕐", reservation:"🈯", payment:"💳", warning:"�
 let checkedMap = {};
 let packingMap = {};
 let currentDay = 0;
-let weatherData = {};    // { fukuoka: { "2026-12-14": {...} }, ... }
+let weatherData = {};
 let weatherLoading = true;
 
 /* ================= STORAGE HELPERS ================= */
@@ -432,8 +405,15 @@ function savePacking(){
  localStorage.setItem("packing-checked", JSON.stringify(packingMap));
 }
 
+/* ================= STICKY HEADER HEIGHT ================= */
+/* 字體變大時標題列會變高，自動調整日期列的位置，避免被蓋住 */
+function syncTopbarHeight(){
+ const tb = document.getElementById("topbar");
+ if(!tb) return;
+ document.documentElement.style.setProperty("--topbar-h", tb.offsetHeight + "px");
+}
+
 /* ================= WEATHER ================= */
-/* Open-Meteo 天氣代碼 → 圖示與中文 */
 function weatherInfo(code){
  if(code === 0) return ["☀️","晴天"];
  if(code === 1) return ["🌤️","大致晴朗"];
@@ -449,7 +429,6 @@ function weatherInfo(code){
  return ["🌡️","天氣資訊"];
 }
 
-/* "12/14" → "2026-12-14" */
 function toISODate(md){
  const p = md.split("/");
  return "2026-" + p[0].padStart(2,"0") + "-" + p[1].padStart(2,"0");
@@ -478,7 +457,6 @@ async function fetchWeather(key){
 }
 
 async function loadWeather(){
- /* 先讀上次存的資料（沒網路時也能看到最後一次的預報） */
  try{
  const cached = localStorage.getItem("trip-weather");
  if(cached) weatherData = JSON.parse(cached);
@@ -708,6 +686,11 @@ window.addEventListener("DOMContentLoaded", () => {
  renderDaySwitcher();
  renderDayPanel();
  renderPacking();
+ syncTopbarHeight();
+ window.addEventListener("resize", syncTopbarHeight);
+ if(window.ResizeObserver){
+ new ResizeObserver(syncTopbarHeight).observe(document.getElementById("topbar"));
+ }
  loadWeather();
 });
 </script>
