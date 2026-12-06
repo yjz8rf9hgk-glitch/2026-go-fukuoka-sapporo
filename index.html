@@ -132,6 +132,22 @@
  .progress-fill{height:100%; background:linear-gradient(90deg,#34c759,#30d158); border-radius:100px; transition:width .3s ease;}
  .progress-label{font-size:11.5px; color:var(--text2); margin-top:5px; font-weight:600;}
 
+ /* ---------- Weather（天氣） ---------- */
+ .weather{
+ display:flex; align-items:center; gap:10px;
+ margin-top:12px; padding:10px 12px;
+ background:var(--bg2); border-radius:var(--r-md);
+ }
+ .weather-icon{font-size:26px; line-height:1; flex:0 0 auto;}
+ .weather-main{flex:1; min-width:0;}
+ .weather-place{font-size:11.5px; color:var(--text2); font-weight:600;}
+ .weather-desc{font-size:14px; font-weight:600; margin-top:1px;}
+ .weather-temp{text-align:right; flex:0 0 auto; font-variant-numeric:tabular-nums;}
+ .weather-hi{font-size:17px; font-weight:700;}
+ .weather-lo{font-size:13px; color:var(--text2); font-weight:600; margin-left:4px;}
+ .weather-rain{font-size:11.5px; color:var(--blue); font-weight:600; margin-top:1px;}
+ .weather.loading .weather-desc, .weather.empty .weather-desc{color:var(--text2); font-weight:500; font-size:13px;}
+
  /* ---------- item rows ---------- */
  .item{
  display:flex; gap:10px; padding:12px 16px; border-bottom:1px solid var(--border);
@@ -266,6 +282,7 @@
  .app-footer {
  text-align: center; font-size: 11px; color: var(--text3); margin-top: 30px; padding-bottom: 20px;
  }
+ .app-footer a{color:var(--text3);}
 
 </style>
 </head>
@@ -301,40 +318,44 @@
  <div class="note-page" id="packingPanel"></div>
  </section>
  
- <footer class="app-footer">Made with 🧡 for our trip · 2026/12/14–12/21</footer>
+ <footer class="app-footer">
+ Made with 🧡 for our trip · 2026/12/14–12/21<br>
+ <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>
+ </footer>
 </div>
 
 <script>
  
 /* ================= DATA ================= */
+/* loc：天氣地點，對應下方 LOCATIONS（fukuoka / sapporo / jozankei） */
 const DAYS = [
  {
- id:"d1", date:"12/14", weekday:"一", title:"第一日", theme:"抵達福岡・跟白雪公主碰面",
+ id:"d1", date:"12/14", weekday:"一", title:"第一日", theme:"抵達福岡・跟白雪公主碰面", loc:"fukuoka",
  items:[
  {id:"d1-00", icon:"📋", title:"機場報到", lines:["11:00 🇹🇼桃園機場第一航廈集合！","13:40 ✈️ 出發～♡","航班資訊：虎航IT720，托運行李限制20KG","16:55 🇯🇵抵達福岡機場"], "info-2":true},
  {id:"d1-01", icon:"🚙", title:"白雪公主專車接送", lines:["一起吃晚餐"]},
  ]
  },
  {
- id:"d2", date:"12/15", weekday:"二", title:"第二日", theme:"大分日田・博多市區散策",
+ id:"d2", date:"12/15", weekday:"二", title:"第二日", theme:"大分日田・博多市區散策", loc:"fukuoka",
  items:[
  {id:"d2-00", icon:"📋", title:"行程規劃中~", lines:["💬 敬請期待"], "info-1":true},
  ]
  },
  {
- id:"d3", date:"12/16", weekday:"三", title:"第三日", theme:"佐賀唐津半日遊",
+ id:"d3", date:"12/16", weekday:"三", title:"第三日", theme:"佐賀唐津半日遊", loc:"fukuoka",
  items:[
  {id:"d3-00", icon:"📋", title:"行程規劃中~", lines:["💬 敬請期待"], "info-1":true},
  ]
  },
  {
- id:"d4", date:"12/17", weekday:"四", title:"第四日", theme:"博多市區散策",
+ id:"d4", date:"12/17", weekday:"四", title:"第四日", theme:"博多市區散策", loc:"fukuoka",
  items:[
  {id:"d4-00", icon:"📋", title:"行程規劃中~", lines:["💬 敬請期待"], "info-1":true},
  ]
  },
  {
- id:"d5", date:"12/18", weekday:"五", title:"第五日", theme:"前往札幌・跟大姑姑碰面・楊蓉歸隊",
+ id:"d5", date:"12/18", weekday:"五", title:"第五日", theme:"前往札幌・跟大姑姑碰面・楊蓉歸隊", loc:"sapporo",
  items:[
  {id:"d5-01", time:"10:00", icon:"🚕", title:"搭計程車前往福岡機場"},
  {id:"d5-02", icon:"📋", title:"機場報到", lines:["10:30 🇯🇵抵達福岡機場","11:40 ✈️ 出發～♡","航班資訊：日航JL3513，托運行李限制2件各23KG","13:55 🇯🇵抵達新千歲機場"], "info-2":true},
@@ -343,14 +364,14 @@ const DAYS = [
  ]
  },
  {
- id:"d6", date:"12/19", weekday:"六", title:"第六日", theme:"定山溪半日遊",
+ id:"d6", date:"12/19", weekday:"六", title:"第六日", theme:"定山溪半日遊", loc:"jozankei",
  items:[
  {id:"d6-00", icon:"📋", title:"行程規劃中~", lines:["💬 敬請期待","🌳 貼近大自然的山區行程，氣溫可能較低，需多留意保暖"], "info-1":true},
  {id:"d6-01", icon:"🥣", title:"晚餐時間：成吉思汗烤羊肉",lines:["北海道必吃美食"], chips:[{t:"reservation",text:"姑姑會協助預約"}]},
  ]
  },
  {
- id:"d7", date:"12/20", weekday:"日", title:"第七日", theme:"札幌市區散策",
+ id:"d7", date:"12/20", weekday:"日", title:"第七日", theme:"札幌市區散策", loc:"sapporo",
  items:[
  {id:"d7-00", icon:"📋", title:"白天行程規劃中~", lines:["💬 敬請期待"], "info-1":true},
  {id:"d7-01", icon:"🥣", title:"午餐時間：拉麵 or 湯咖哩",lines:["依排隊人潮隨時改變計畫!"], chips:[{t:"warning",text:"無法事前預約"}]},
@@ -359,7 +380,7 @@ const DAYS = [
  ]
  },
  {
- id:"d8", date:"12/21", weekday:"一", title:"第八日", theme:"賦歸",
+ id:"d8", date:"12/21", weekday:"一", title:"第八日", theme:"賦歸", loc:"sapporo",
  items:[
  {id:"d8-01", time:"08:15", icon:"🚄", title:"搭乘JR前往新千歲機場", lines:["札幌駅","｜JR特別快速エアポート（40min，自由席¥1,230）","新千歳空港駅"]},
  {id:"d8-02", time:"09:00", icon:"✈️", title:"抵達新千歲機場國內線", lines:["🛍️最後採買伴手禮時間~","🍦HOHO推薦一定要吃雪印パーラー（Snow Brand Parlor）冰淇淋再走"]},
@@ -380,12 +401,21 @@ const PACKING = [
  {id:"p-08", title:"暖暖包", note:"推薦當地採買貼式跟一般款"},
 ];
 
+/* 天氣地點座標 */
+const LOCATIONS = {
+ fukuoka: {name:"福岡",   lat:33.5902, lon:130.4017},
+ sapporo: {name:"札幌",   lat:43.0618, lon:141.3545},
+ jozankei:{name:"定山溪", lat:42.9681, lon:141.1650},
+};
+
 const CHIP_ICON = {hours:"🕐", reservation:"🈯", payment:"💳", warning:"⚠️", tip:"✨", note:"📝"};
 
 /* ================= STATE ================= */
 let checkedMap = {};
 let packingMap = {};
 let currentDay = 0;
+let weatherData = {};    // { fukuoka: { "2026-12-14": {...} }, ... }
+let weatherLoading = true;
 
 /* ================= STORAGE HELPERS ================= */
 function loadChecked(){
@@ -399,6 +429,98 @@ function saveChecked(){
 }
 function savePacking(){
  localStorage.setItem("packing-checked", JSON.stringify(packingMap));
+}
+
+/* ================= WEATHER ================= */
+/* Open-Meteo 天氣代碼 → 圖示與中文 */
+function weatherInfo(code){
+ if(code === 0) return ["☀️","晴天"];
+ if(code === 1) return ["🌤️","大致晴朗"];
+ if(code === 2) return ["⛅","多雲時晴"];
+ if(code === 3) return ["☁️","陰天"];
+ if(code === 45 || code === 48) return ["🌫️","起霧"];
+ if(code >= 51 && code <= 57) return ["🌦️","毛毛雨"];
+ if(code >= 61 && code <= 67) return ["🌧️","下雨"];
+ if(code >= 71 && code <= 77) return ["🌨️","下雪"];
+ if(code >= 80 && code <= 82) return ["🌦️","陣雨"];
+ if(code === 85 || code === 86) return ["🌨️","陣雪"];
+ if(code >= 95) return ["⛈️","雷雨"];
+ return ["🌡️","天氣資訊"];
+}
+
+/* "12/14" → "2026-12-14" */
+function toISODate(md){
+ const p = md.split("/");
+ return "2026-" + p[0].padStart(2,"0") + "-" + p[1].padStart(2,"0");
+}
+
+async function fetchWeather(key){
+ const L = LOCATIONS[key];
+ const url = "https://api.open-meteo.com/v1/forecast" +
+ "?latitude=" + L.lat + "&longitude=" + L.lon +
+ "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum" +
+ "&timezone=Asia%2FTokyo&past_days=31&forecast_days=16";
+ const res = await fetch(url);
+ if(!res.ok) throw new Error("weather " + res.status);
+ const json = await res.json();
+ const d = json.daily, out = {};
+ d.time.forEach((t, i) => {
+ out[t] = {
+ code: d.weather_code[i],
+ hi: d.temperature_2m_max[i],
+ lo: d.temperature_2m_min[i],
+ rain: d.precipitation_probability_max ? d.precipitation_probability_max[i] : null,
+ snow: d.snowfall_sum ? d.snowfall_sum[i] : null,
+ };
+ });
+ return out;
+}
+
+async function loadWeather(){
+ /* 先讀上次存的資料（沒網路時也能看到最後一次的預報） */
+ try{
+ const cached = localStorage.getItem("trip-weather");
+ if(cached) weatherData = JSON.parse(cached);
+ }catch(e){}
+
+ const keys = Object.keys(LOCATIONS);
+ const results = await Promise.allSettled(keys.map(fetchWeather));
+ results.forEach((r, i) => {
+ if(r.status === "fulfilled") weatherData[keys[i]] = r.value;
+ });
+ try{ localStorage.setItem("trip-weather", JSON.stringify(weatherData)); }catch(e){}
+
+ weatherLoading = false;
+ renderDayPanel();
+}
+
+function weatherHtml(day){
+ const L = LOCATIONS[day.loc];
+ if(!L) return "";
+ const w = weatherData[day.loc] && weatherData[day.loc][toISODate(day.date)];
+
+ if(!w || w.hi === null || w.hi === undefined){
+ const msg = weatherLoading ? "天氣載入中…" : "暫時沒有天氣資料，稍後再重新整理看看";
+ return '<div class="weather '+(weatherLoading?"loading":"empty")+'">'+
+ '<div class="weather-icon">🌡️</div>'+
+ '<div class="weather-main"><div class="weather-place">'+L.name+'</div><div class="weather-desc">'+msg+'</div></div>'+
+ '</div>';
+ }
+
+ const info = weatherInfo(w.code);
+ const snowText = (w.snow && w.snow >= 0.1) ? '・降雪 '+w.snow.toFixed(1)+'cm' : '';
+ const rainText = (w.rain !== null && w.rain !== undefined) ? '降水機率 '+w.rain+'%' : '';
+ return '<div class="weather">'+
+ '<div class="weather-icon">'+info[0]+'</div>'+
+ '<div class="weather-main">'+
+ '<div class="weather-place">'+L.name+'</div>'+
+ '<div class="weather-desc">'+info[1]+snowText+'</div>'+
+ '</div>'+
+ '<div class="weather-temp">'+
+ '<div><span class="weather-hi">'+Math.round(w.hi)+'°</span><span class="weather-lo">'+Math.round(w.lo)+'°</span></div>'+
+ (rainText ? '<div class="weather-rain">'+rainText+'</div>' : '')+
+ '</div>'+
+ '</div>';
 }
 
 /* ================= NOTIFICATION BANNER ================= */
@@ -460,7 +582,7 @@ function itemHtml(it){
  const cbStyle = isInfo1OrInfo2 ? 'style="visibility: hidden;"' : '';
  const cbClass = "checkbox" + (done? " checked" : "");
  
- const copyBtnHtml = it.map ? `<button class="copy-btn" onclick="copyToClipboard(event, '${it.map.replace(/'/g, "\\'")}')">📋 複製</button>` : '';
+ const copyBtnHtml = it.map ? '<button class="copy-btn" onclick="copyToClipboard(event, \'' + it.map.replace(/'/g, "\\'") + '\')">📋 複製</button>' : '';
 
  return (
 '<div class="item'+(isInfo1?" info-1":"")+(isInfo2?" info-2":"")+(done?" done":"")+'" data-id="'+it.id+'">'+
@@ -493,6 +615,7 @@ function renderDayPanel(){
  '<div class="note-eyebrow">'+day.date+'（'+day.weekday+'）</div>'+
  '<div class="note-title">'+day.title+'</div>'+
  '<div class="note-theme">'+day.theme+'</div>'+
+ weatherHtml(day)+
  '<div class="progress-wrap">'+
  '<div class="progress-track"><div class="progress-fill" style="width:'+pct+'%"></div></div>'+
  '<div class="progress-label">已完成 '+doneCount+' / '+checkable.length+'</div>'+
@@ -591,6 +714,7 @@ window.addEventListener("DOMContentLoaded", () => {
  renderDaySwitcher();
  renderDayPanel();
  renderPacking();
+ loadWeather();
 });
 </script>
 </body>
