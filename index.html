@@ -332,24 +332,34 @@ const DAYS = [
  id:"d5", date:"12/18", weekday:"五", title:"第五日", theme:"前往札幌・跟大姑姑碰面・楊蓉歸隊", loc:"sapporo",
  items:[
  {id:"d5-01", time:"09:30", icon:"🚕", title:"搭計程車前往福岡機場"},
- {id:"d5-02", icon:"📋", title:"機場報到", lines:["10:00 🇯🇵抵達福岡機場","11:40 ✈️ 出發～♡","航班資訊：日航JL3513，托運行李限制2件各23KG","13:55 🇯🇵抵達新千歲機場"], "info-2":true},
+ {id:"d5-02", icon:"📋", title:"機場報到", lines:["10:00 🇯🇵抵達福岡機場","11:40 ✈️ 出發～♡","航班資訊：日航JL3513，托運行李限制2件各23KG","13:55 🇯🇵抵達新千歲機場"], chips:[{t:"tip",text:"託運行李後，建議先去買午餐，可帶去飛機上吃"},{t:"warning",text:"登機前30分鐘過安檢"}], "info-2":true},
  {id:"d5-03", icon:"🚄", title:"搭乘JR前進札幌市區", lines:["新千歳空港駅","｜JR特別快速エアポート（40min，自由席¥1,230）","札幌駅"], chips:[{t:"note",text:"記得上車前先跟姑姑聯絡"}]},
- {id:"d5-04", icon:"🥣", title:"晚餐時間：爐端燒（ろばたやき）",chips:[{t:"reservation",text:"HOHO已協助預約，姑姑推薦的餐廳"}]},
+ {id:"d5-04", icon:"🥣", title:"晚餐時間",chips:[{t:"reservation",text:"姑姑已協助預約"}]},
  ]
  },
  {
  id:"d6", date:"12/19", weekday:"六", title:"第六日", theme:"定山溪半日遊", loc:"jozankei",
  items:[
- {id:"d6-00", icon:"📋", title:"行程規劃中~", lines:["💬 敬請期待","🌳 貼近大自然的山區行程，氣溫可能較低，需多留意保暖"], "info-1":true},
- {id:"d6-01", icon:"🥣", title:"晚餐時間：成吉思汗烤羊肉",lines:["北海道必吃美食"], chips:[{t:"reservation",text:"姑姑會協助預約"}]},
+ {id:"d6-00", icon:"📋", title:"行前提醒", lines:["💬今日行程較貼近大自然山區行程，氣溫可能較低，需多留意保暖🌳"], "info-1":true},
+ {id:"d6-01", time:"09:00", icon:"🚌", title:"出發搭乘巴士前往定山溪",lines:["🚏09:35發車","札幌前駅","｜河童Liner號（50min，來回票¥2,920）","定山渓湯の町"], chips:[{t:"reservation",text:"已先購好車票"}], ticket: "https://www.jotetsu.co.jp/bus/kappa_liner/index.html"},
+ {id:"d6-02", time:"10:30", icon:"🏞️", title:"抵達定山溪"},
+ {id:"d6-03", icon:"🥧", title:"北海道最好吃蘋果派", chips:[{t:"hours",text:"09:30～13:00"},{t:"payment",text:"可刷卡"}], map:"古川果日洋菓子店 J.glacée"},
+ {id:"d6-04", icon:"♨️", title:"泡足湯時間",lines:["🆓足湯免費泡！邊喝咖啡邊享受足湯、還能一邊看雪景"], map:"定山渓万世閣ホテルミリオーネ"},
+ {id:"d6-05", time:"11:30", icon:"🍴", title:"午餐時間：天婦羅蕎麥麵🍤", chips:[{t:"hours",text:"11:00～14:00"},{t:"warning",text:"只收現金"}], map:"蕎麥麵 紅葉亭"},
+ {id:"d6-04", time:"13:20", icon:"🛶", title:"抵達今日重頭戲行程集合處"},
+ {id:"d6-05", time:"15:30", icon:"🛶", title:"活動結束"},
+ {id:"d6-06", time:"16:00", icon:"🚌", title:"準備搭巴士返回札幌", lines:["🚏16:16發車","白糸の滝","｜河童Liner號（50min，來回票¥2,920）","札幌前駅"]},
+ {id:"d6-07", time:"18:30", icon:"🍴", title:"晚餐時間：成吉思汗烤羊肉",lines:["北海道必吃美食"], chips:[{t:"reservation",text:"姑姑已預約好"}], map:"松尾ジンギスカン 札幌駅前店"},
+ {id:"d6-08", icon:"🚶‍♂️", title:"飯後逛街時間", "info-1":true},
+ {id:"d6-09", icon:"🍸", title:"札幌甜點：Parfaitパフェ", map:"パフェ、珈琲、酒、佐藤本店・佐藤堂本店"},
  ]
  },
  {
  id:"d7", date:"12/20", weekday:"日", title:"第七日", theme:"札幌市區散策", loc:"sapporo",
  items:[
  {id:"d7-00", icon:"📋", title:"白天行程規劃中~", lines:["💬 敬請期待"], "info-1":true},
- {id:"d7-01", icon:"🥣", title:"午餐時間：拉麵 or 湯咖哩",lines:["依排隊人潮隨時改變計畫!"], chips:[{t:"warning",text:"無法事前預約"}]},
- {id:"d7-02", icon:"🥣", title:"晚餐時間：螃蟹大餐🦀", chips:[{t:"reservation",text:"姑姑已協助預約"}]},
+ {id:"d7-01", icon:"🍴", title:"午餐時間：湯咖哩",lines:["依排隊人潮隨時改變計畫!"], chips:[{t:"warning",text:"無法事前預約"}]},
+ {id:"d7-02", icon:"🍴", title:"晚餐時間：螃蟹大餐🦀", chips:[{t:"reservation",text:"姑姑已協助預約"}]},
  {id:"d7-03", icon:"☃️", title:"吃飽散步・逛聖誕市集", lines:["從大通公園散步到北海道廳舊本廳舍"]}, 
  ]
  },
