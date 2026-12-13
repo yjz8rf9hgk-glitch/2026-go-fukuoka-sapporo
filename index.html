@@ -355,7 +355,12 @@ const DAYS = [
  {id:"d5-01", time:"09:30", icon:"🚕", title:"搭計程車前往福岡機場"},
  {id:"d5-02", icon:"📋", title:"機場報到", lines:["10:00 🇯🇵抵達福岡機場","11:40 ✈️ 出發～♡","航班資訊：日航JL3513，托運行李限制2件各23KG","13:55 🇯🇵抵達新千歲機場"], chips:[{t:"tip",text:"託運行李後，建議先去買午餐，可帶去飛機上吃"},{t:"warning",text:"登機前30分鐘過安檢"}], "info-2":true},
  {id:"d5-03", icon:"🚄", title:"搭乘JR前進札幌市區", lines:["新千歳空港駅","｜JR特別快速エアポート（40min，自由席¥1,230）","札幌駅"], chips:[{t:"note",text:"記得上車前先跟姑姑聯絡"}]},
- {id:"d5-04", icon:"🍴", title:"晚餐時間",chips:[{t:"reservation",text:"姑姑已協助預約"}]},
+ {id:"d5-04", icon:"🛍️", title:"狸小路逛街・喝咖啡", "info-1":true},
+ {id:"d5-05", icon:"🍮", title:"超好吃布丁", chips:[{t:"hours",text:"08:00～00:00"},{t:"payment",text:"可刷卡"}], map:"Espresso D'Works"},
+ {id:"d5-06", icon:"☕", title:"外帶咖啡", chips:[{t:"hours",text:"10:00～18:00"},{t:"payment",text:"可刷卡"}], map:"BARISTART COFFEE"},
+ {id:"d5-07", icon:"🍴", title:"晚餐時間", chips:[{t:"reservation",text:"姑姑已協助預約"}]},
+ {id:"d5-08", icon:"🚶‍♂️", title:"飯後逛街時間", "info-1":true},
+ {id:"d5-09", icon:"☃️", title:"吃飽散步・逛聖誕市集", lines:["從大通公園散步到北海道廳舊本廳舍"]}, 
  ]
  },
  {
@@ -372,16 +377,18 @@ const DAYS = [
  {id:"d6-06", time:"16:00", icon:"🚌", title:"準備搭巴士返回札幌", lines:["🚏16:16發車","白糸の滝","｜河童Liner號（50min，來回票¥2,920）","札幌前駅"]},
  {id:"d6-07", time:"18:30", icon:"🍴", title:"晚餐時間：成吉思汗烤羊肉",lines:["北海道必吃美食"], chips:[{t:"reservation",text:"姑姑已預約好"}], map:"松尾ジンギスカン 札幌駅前店"},
  {id:"d6-08", icon:"🚶‍♂️", title:"飯後逛街時間", "info-1":true},
- {id:"d6-09", icon:"🍸", title:"札幌甜點：Parfaitパフェ", map:"パフェ、珈琲、酒、佐藤本店・佐藤堂本店"},
+ {id:"d6-09", icon:"🍨", title:"札幌甜點：Parfaitパフェ", chips:[{t:"hours",text:"18:00～00:00"},{t:"payment",text:"可刷卡"}], map:"夜パフェ専門店ななかま堂"},
  ]
  },
  {
  id:"d7", date:"12/20", weekday:"日", title:"第七日", theme:"札幌市區散策", loc:"sapporo",
  items:[
- {id:"d7-00", icon:"📋", title:"白天行程規劃中~", lines:["💬 敬請期待"], "info-1":true},
- {id:"d7-01", icon:"🍴", title:"午餐時間：湯咖哩",lines:["依排隊人潮隨時改變計畫!"], chips:[{t:"warning",text:"無法事前預約"}]},
- {id:"d7-02", icon:"🍴", title:"晚餐時間：螃蟹大餐🦀", chips:[{t:"reservation",text:"姑姑已協助預約"}]},
- {id:"d7-03", icon:"☃️", title:"吃飽散步・逛聖誕市集", lines:["從大通公園散步到北海道廳舊本廳舍"]}, 
+ {id:"d7-00", icon:"☃️", title:"北海道神宮", chips:[{t:"tip",text:"網友說旁邊的茶屋冰淇淋最好吃"}], map:"北海道神宮"},
+ {id:"d7-01", icon:"🍴", title:"午餐時間：湯咖哩", chips:[{t:"hours",text:"11:00～15:00"},{t:"payment",text:"可刷卡"},{t:"tip",text:"蝦湯頭很有名"}], map:"奥芝商店おくしばぁちゃん"},
+ {id:"d7-02", icon:"☃️", title:"北海道大學散步看雪景", map:"北海道大学中央ローン"},
+ {id:"d7-03", icon:"☕", title:"北大必吃人氣咖啡廳", chips:[{t:"hours",text:"10:00～16:00"},{t:"payment",text:"可刷卡"},{t:"tip",text:"販售北海道乳製品"}], map:"北大マルシェCafé&Labo"},
+ {id:"d7-04", icon:"🍴", title:"晚餐時間：螃蟹大餐🦀", chips:[{t:"reservation",text:"姑姑已協助預約"}]},
+ {id:"d7-05", icon:"🚶‍♂️", title:"吃飽散步・最後採買補貨時間"}, 
  ]
  },
  {
